@@ -1,0 +1,76 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "flux-consensus",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "inline": true,
+        "entry": "splash.html"
+      },
+      "game": {
+        "entry": "game.html"
+      },
+      "leaderboard": {
+        "entry": "leaderboard.html"
+      },
+      "vote": {
+        "entry": "vote.html"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Create a new post",
+        "description": "flux-consensus",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/post-create"
+      },
+      {
+        "label": "Promote top-voted hot take now",
+        "description": "Manual override — this also runs automatically every day at midnight UTC",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/promote-hottake"
+      },
+      {
+        "label": "Create leaderboard post",
+        "description": "Creates a standalone post showing just the leaderboards — pin it to the top of the subreddit",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/create-leaderboard-post"
+      },
+      {
+        "label": "Create vote post",
+        "description": "Creates a standalone post for suggesting/voting on tomorrow's hot take — pin it so people can vote without playing first",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/create-vote-post"
+      }
+    ]
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-app-install"
+  },
+  "scheduler": {
+    "tasks": {
+      "promoteDailyHotTake": {
+        "endpoint": "/internal/cron/promote-hottake",
+        "cron": "0 0 * * *"
+      }
+    }
+  },
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build"
+  },
+  "dev": {
+    "subreddit": "flux_consensus_dev"
+  }
+}
